@@ -1,57 +1,48 @@
+
 #include <iostream>
 #include <string>
 using namespace std;
 
-class BankAccount
-{
+class BankAccount {
 private:
-    string accountNumber;
+    string customerName;
     double balance;
 
 public:
-    BankAccount(string name, double amount)
-    {
-        accountNumber = name;
+    BankAccount(string name, double amount) {
+        customerName = name;
         balance = amount;
     }
-    void deposit(double amount)
-    {
-        if (amount > 0)
-        {
+
+    void deposit(double amount) {
+        if (amount > 0) {
             balance += amount;
             cout << "Deposit successful!\n";
-        }
-        else
-        {
-            cout << "Invalid deposit amount.\n";
+        } else {
+            cout << "Invalid deposit amount!\n";
         }
     }
 
-    void withdraw(double amount)
-    {
-        if (amount > 0 && amount <= balance)
-        {
+    void withdraw(double amount) {
+        if (amount > 0 && amount <= balance) {
             balance -= amount;
             cout << "Withdrawal successful!\n";
-        }
-        else
-        {
-            cout << "Invalid withdrawal amount or insufficient funds.\n";
+        } else {
+            cout << "Invalid withdrawal!\n";
         }
     }
 
-    void display()
-    {
+    void display() {
         cout << "\nCustomer: " << customerName;
-        cout << "\nBalance: GHC" << balance << endl;
+        cout << "\nBalance: GHc " << balance << endl;
     }
 };
 
-int main()
-{
-    BankAccount account("John Doe", 1000.0);
-    customer.deposit(500.0);
-    customer.withdraw(200.0);
+int main() {
+    BankAccount customer("Kingsley", 1000);
+
+    customer.deposit(500);
+    customer.withdraw(200);
     customer.display();
 
     return 0;
